@@ -4,7 +4,14 @@
       "id": "foundations",
       "name": "Linha dos Fundamentos",
       "color": "#5b8def",
-      "stations": ["algebra-linear", "calculo", "probabilidade"]
+      "stations": [
+        "algebra-linear",
+        "calculo",
+        "otimizacao",
+        "probabilidade",
+        "estatistica-bayesiana",
+        "teoria-informacao"
+      ]
     },
     {
       "id": "machine-learning",
@@ -12,42 +19,118 @@
       "color": "#4dc3a0",
       "stations": [
         "regressao-linear",
+        "regularizacao",
+        "validacao-cruzada",
         "regressao-logistica",
+        "naive-bayes",
+        "svm",
         "arvores-decisao",
         "random-forest",
+        "xgboost",
         "k-means",
-        "pca"
+        "dbscan",
+        "pca",
+        "t-sne-umap"
       ]
     },
     {
       "id": "deep-learning",
       "name": "Linha do Aprendizado Profundo",
       "color": "#b079ff",
-      "stations": ["perceptron", "mlp", "cnn", "rnn", "attention", "transformer"]
+      "stations": [
+        "perceptron",
+        "mlp",
+        "backpropagation",
+        "dropout",
+        "batch-normalization",
+        "cnn",
+        "resnet",
+        "rnn",
+        "attention",
+        "transformer"
+      ]
     },
     {
       "id": "language-models",
       "name": "Linha dos Modelos de Linguagem",
       "color": "#ff8a5c",
-      "stations": ["tokenizacao", "embeddings", "attention", "transformer", "llm"]
+      "stations": [
+        "tokenizacao",
+        "embeddings",
+        "word2vec",
+        "bert",
+        "attention",
+        "transformer",
+        "llm",
+        "fine-tuning",
+        "in-context-learning",
+        "rag",
+        "chain-of-thought"
+      ]
+    },
+    {
+      "id": "generative",
+      "name": "Linha dos Modelos Generativos",
+      "color": "#e57bff",
+      "stations": [
+        "autoencoder",
+        "vae",
+        "gan",
+        "modelos-difusao",
+        "stable-diffusion",
+        "midjourney"
+      ]
     },
     {
       "id": "reinforcement",
       "name": "Linha do Aprendizado por Reforço",
       "color": "#ffc857",
-      "stations": ["q-learning", "rlhf"]
+      "stations": [
+        "q-learning",
+        "policy-gradient",
+        "ppo",
+        "rlhf",
+        "alphago"
+      ]
     },
     {
       "id": "ethics",
       "name": "Linha da Ética e Segurança",
       "color": "#ff6b8b",
-      "stations": ["vies-justica", "alinhamento"]
+      "stations": [
+        "vies-justica",
+        "explicabilidade-xai",
+        "interpretabilidade",
+        "alinhamento",
+        "privacidade-diferencial",
+        "alucinacoes"
+      ]
     },
     {
       "id": "products",
       "name": "Linha dos Produtos de IA",
       "color": "#9fd9ff",
-      "stations": ["llm", "chatgpt", "claude", "gemini"]
+      "stations": [
+        "llm",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "llama",
+        "mistral",
+        "copilot"
+      ]
+    },
+    {
+      "id": "ai-fluency",
+      "name": "Linha do Letramento em IA",
+      "color": "#5fe3c9",
+      "stations": [
+        "ai-literacy",
+        "prompt-engineering",
+        "critical-evaluation",
+        "responsible-use",
+        "human-ai-collaboration"
+      ]
     }
   ]
 }
