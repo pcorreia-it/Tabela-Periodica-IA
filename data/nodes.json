@@ -1,0 +1,180 @@
+{
+  "nodes": [
+    {
+      "id": "algebra-linear",
+      "name": "Álgebra Linear",
+      "symbol": "AL",
+      "category": "Fundamentos Matemáticos",
+      "level": "Iniciante",
+      "description": "Vetores, matrizes e transformações lineares. Linguagem básica de quase todo modelo de IA."
+    },
+    {
+      "id": "calculo",
+      "name": "Cálculo",
+      "symbol": "Ca",
+      "category": "Fundamentos Matemáticos",
+      "level": "Iniciante",
+      "description": "Derivadas e gradientes — a base do treinamento por backpropagation."
+    },
+    {
+      "id": "probabilidade",
+      "name": "Probabilidade e Estatística",
+      "symbol": "Pr",
+      "category": "Fundamentos Matemáticos",
+      "level": "Iniciante",
+      "description": "Distribuições, inferência e incerteza. Sustenta aprendizado bayesiano e generativo."
+    },
+    {
+      "id": "regressao-linear",
+      "name": "Regressão Linear",
+      "symbol": "Rl",
+      "category": "Aprendizado de Máquina",
+      "level": "Iniciante",
+      "description": "Modelo supervisionado que prevê valores contínuos a partir de combinações lineares."
+    },
+    {
+      "id": "regressao-logistica",
+      "name": "Regressão Logística",
+      "symbol": "Rg",
+      "category": "Aprendizado de Máquina",
+      "level": "Iniciante",
+      "description": "Classificação binária via função sigmoide. Porta de entrada para classificadores."
+    },
+    {
+      "id": "arvores-decisao",
+      "name": "Árvores de Decisão",
+      "symbol": "Ad",
+      "category": "Aprendizado de Máquina",
+      "level": "Intermediário",
+      "description": "Modelos baseados em regras que dividem o espaço por perguntas sucessivas."
+    },
+    {
+      "id": "random-forest",
+      "name": "Random Forest",
+      "symbol": "Rf",
+      "category": "Aprendizado de Máquina",
+      "level": "Intermediário",
+      "description": "Ensemble de árvores que reduz overfitting via bagging."
+    },
+    {
+      "id": "k-means",
+      "name": "K-Means",
+      "symbol": "Km",
+      "category": "Aprendizado Não Supervisionado",
+      "level": "Iniciante",
+      "description": "Algoritmo de clusterização que agrupa pontos próximos em torno de centróides."
+    },
+    {
+      "id": "pca",
+      "name": "PCA",
+      "symbol": "Pc",
+      "category": "Aprendizado Não Supervisionado",
+      "level": "Intermediário",
+      "description": "Análise de Componentes Principais — reduz dimensionalidade preservando variância."
+    },
+    {
+      "id": "perceptron",
+      "name": "Perceptron",
+      "symbol": "Pe",
+      "category": "Aprendizado Profundo",
+      "level": "Iniciante",
+      "description": "Unidade fundamental das redes neurais — uma soma ponderada seguida de ativação."
+    },
+    {
+      "id": "mlp",
+      "name": "Rede Neural Densa",
+      "symbol": "Ml",
+      "category": "Aprendizado Profundo",
+      "level": "Intermediário",
+      "description": "Múltiplas camadas de perceptrons capazes de aproximar funções complexas."
+    },
+    {
+      "id": "cnn",
+      "name": "Redes Convolucionais",
+      "symbol": "Cn",
+      "category": "Aprendizado Profundo",
+      "level": "Intermediário",
+      "description": "Arquitetura especializada em dados com estrutura espacial, como imagens."
+    },
+    {
+      "id": "rnn",
+      "name": "Redes Recorrentes",
+      "symbol": "Rn",
+      "category": "Aprendizado Profundo",
+      "level": "Intermediário",
+      "description": "Redes com memória interna para sequências — texto, áudio, séries temporais."
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer",
+      "symbol": "Tr",
+      "category": "Aprendizado Profundo",
+      "level": "Avançado",
+      "description": "Arquitetura baseada em atenção que revolucionou NLP e modelos generativos."
+    },
+    {
+      "id": "attention",
+      "name": "Mecanismo de Atenção",
+      "symbol": "At",
+      "category": "Aprendizado Profundo",
+      "level": "Avançado",
+      "description": "Permite que o modelo pondere dinamicamente quais partes da entrada importam."
+    },
+    {
+      "id": "embeddings",
+      "name": "Embeddings",
+      "symbol": "Em",
+      "category": "Processamento de Linguagem",
+      "level": "Intermediário",
+      "description": "Representações vetoriais densas que capturam significado semântico."
+    },
+    {
+      "id": "tokenizacao",
+      "name": "Tokenização",
+      "symbol": "Tk",
+      "category": "Processamento de Linguagem",
+      "level": "Iniciante",
+      "description": "Quebra de texto em unidades mínimas processáveis pelo modelo."
+    },
+    {
+      "id": "llm",
+      "name": "Modelos de Linguagem",
+      "symbol": "LM",
+      "category": "Processamento de Linguagem",
+      "level": "Avançado",
+      "description": "Grandes modelos generativos treinados em larga escala — GPT, Claude, Llama."
+    },
+    {
+      "id": "rlhf",
+      "name": "RLHF",
+      "symbol": "Rh",
+      "category": "Aprendizado por Reforço",
+      "level": "Avançado",
+      "description": "Reinforcement Learning from Human Feedback — alinhamento de LLMs a preferências humanas."
+    },
+    {
+      "id": "q-learning",
+      "name": "Q-Learning",
+      "symbol": "Ql",
+      "category": "Aprendizado por Reforço",
+      "level": "Intermediário",
+      "description": "Aprende valores de ação-estado sem modelo explícito do ambiente."
+    },
+    {
+      "id": "vies-justica",
+      "name": "Viés e Justiça",
+      "symbol": "Vj",
+      "category": "Ética e Segurança",
+      "level": "Iniciante",
+      "description": "Estudo de discriminação algorítmica e equidade em decisões automatizadas."
+    },
+    {
+      "id": "alinhamento",
+      "name": "Alinhamento",
+      "symbol": "Al",
+      "category": "Ética e Segurança",
+      "level": "Avançado",
+      "description": "Garantir que sistemas de IA persigam objetivos compatíveis com valores humanos."
+    }
+  ]
+}

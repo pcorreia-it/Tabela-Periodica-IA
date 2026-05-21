@@ -1,0 +1,26 @@
+{
+  "relations": [
+    { "from": "algebra-linear", "to": "regressao-linear", "type": "prerequisito" },
+    { "from": "algebra-linear", "to": "pca", "type": "prerequisito" },
+    { "from": "algebra-linear", "to": "perceptron", "type": "prerequisito" },
+    { "from": "calculo", "to": "regressao-linear", "type": "prerequisito" },
+    { "from": "calculo", "to": "perceptron", "type": "prerequisito" },
+    { "from": "probabilidade", "to": "regressao-logistica", "type": "prerequisito" },
+    { "from": "probabilidade", "to": "k-means", "type": "relacionado" },
+    { "from": "regressao-linear", "to": "regressao-logistica", "type": "evolucao" },
+    { "from": "regressao-logistica", "to": "perceptron", "type": "evolucao" },
+    { "from": "arvores-decisao", "to": "random-forest", "type": "evolucao" },
+    { "from": "perceptron", "to": "mlp", "type": "evolucao" },
+    { "from": "mlp", "to": "cnn", "type": "evolucao" },
+    { "from": "mlp", "to": "rnn", "type": "evolucao" },
+    { "from": "rnn", "to": "attention", "type": "evolucao" },
+    { "from": "attention", "to": "transformer", "type": "evolucao" },
+    { "from": "tokenizacao", "to": "embeddings", "type": "prerequisito" },
+    { "from": "embeddings", "to": "transformer", "type": "relacionado" },
+    { "from": "transformer", "to": "llm", "type": "evolucao" },
+    { "from": "llm", "to": "rlhf", "type": "relacionado" },
+    { "from": "q-learning", "to": "rlhf", "type": "relacionado" },
+    { "from": "llm", "to": "alinhamento", "type": "relacionado" },
+    { "from": "vies-justica", "to": "alinhamento", "type": "relacionado" }
+  ]
+}
