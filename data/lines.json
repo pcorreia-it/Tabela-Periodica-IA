@@ -1,0 +1,53 @@
+{
+  "lines": [
+    {
+      "id": "foundations",
+      "name": "Linha dos Fundamentos",
+      "color": "#5b8def",
+      "stations": ["algebra-linear", "calculo", "probabilidade"]
+    },
+    {
+      "id": "machine-learning",
+      "name": "Linha do Aprendizado de Máquina",
+      "color": "#4dc3a0",
+      "stations": [
+        "regressao-linear",
+        "regressao-logistica",
+        "arvores-decisao",
+        "random-forest",
+        "k-means",
+        "pca"
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "name": "Linha do Aprendizado Profundo",
+      "color": "#b079ff",
+      "stations": ["perceptron", "mlp", "cnn", "rnn", "attention", "transformer"]
+    },
+    {
+      "id": "language-models",
+      "name": "Linha dos Modelos de Linguagem",
+      "color": "#ff8a5c",
+      "stations": ["tokenizacao", "embeddings", "attention", "transformer", "llm"]
+    },
+    {
+      "id": "reinforcement",
+      "name": "Linha do Aprendizado por Reforço",
+      "color": "#ffc857",
+      "stations": ["q-learning", "rlhf"]
+    },
+    {
+      "id": "ethics",
+      "name": "Linha da Ética e Segurança",
+      "color": "#ff6b8b",
+      "stations": ["vies-justica", "alinhamento"]
+    },
+    {
+      "id": "products",
+      "name": "Linha dos Produtos de IA",
+      "color": "#9fd9ff",
+      "stations": ["llm", "chatgpt", "claude", "gemini"]
+    }
+  ]
+}

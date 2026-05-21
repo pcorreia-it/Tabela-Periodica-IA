@@ -2,179 +2,278 @@
   "nodes": [
     {
       "id": "algebra-linear",
-      "name": "Álgebra Linear",
       "symbol": "AL",
+      "name": "Álgebra Linear",
       "category": "Fundamentos Matemáticos",
       "level": "Iniciante",
-      "description": "Vetores, matrizes e transformações lineares. Linguagem básica de quase todo modelo de IA."
+      "shortDescription": "Vetores, matrizes e transformações lineares. Linguagem básica de quase todo modelo de IA.",
+      "dependsOn": [],
+      "enables": ["regressao-linear", "pca", "perceptron"],
+      "relatedTo": ["calculo"]
     },
     {
       "id": "calculo",
-      "name": "Cálculo",
       "symbol": "Ca",
+      "name": "Cálculo",
       "category": "Fundamentos Matemáticos",
       "level": "Iniciante",
-      "description": "Derivadas e gradientes — a base do treinamento por backpropagation."
+      "shortDescription": "Derivadas e gradientes — a base do treinamento por backpropagation.",
+      "dependsOn": [],
+      "enables": ["regressao-linear", "perceptron"],
+      "relatedTo": ["algebra-linear", "probabilidade"]
     },
     {
       "id": "probabilidade",
-      "name": "Probabilidade e Estatística",
       "symbol": "Pr",
+      "name": "Probabilidade e Estatística",
       "category": "Fundamentos Matemáticos",
       "level": "Iniciante",
-      "description": "Distribuições, inferência e incerteza. Sustenta aprendizado bayesiano e generativo."
+      "shortDescription": "Distribuições, inferência e incerteza. Sustenta aprendizado bayesiano e generativo.",
+      "dependsOn": [],
+      "enables": ["regressao-logistica"],
+      "relatedTo": ["k-means", "calculo"]
     },
     {
       "id": "regressao-linear",
-      "name": "Regressão Linear",
       "symbol": "Rl",
+      "name": "Regressão Linear",
       "category": "Aprendizado de Máquina",
       "level": "Iniciante",
-      "description": "Modelo supervisionado que prevê valores contínuos a partir de combinações lineares."
+      "shortDescription": "Modelo supervisionado que prevê valores contínuos a partir de combinações lineares.",
+      "dependsOn": ["algebra-linear", "calculo"],
+      "enables": ["regressao-logistica"],
+      "relatedTo": []
     },
     {
       "id": "regressao-logistica",
-      "name": "Regressão Logística",
       "symbol": "Rg",
+      "name": "Regressão Logística",
       "category": "Aprendizado de Máquina",
       "level": "Iniciante",
-      "description": "Classificação binária via função sigmoide. Porta de entrada para classificadores."
+      "shortDescription": "Classificação binária via função sigmoide. Porta de entrada para classificadores.",
+      "dependsOn": ["regressao-linear", "probabilidade"],
+      "enables": ["perceptron"],
+      "relatedTo": []
     },
     {
       "id": "arvores-decisao",
-      "name": "Árvores de Decisão",
       "symbol": "Ad",
+      "name": "Árvores de Decisão",
       "category": "Aprendizado de Máquina",
       "level": "Intermediário",
-      "description": "Modelos baseados em regras que dividem o espaço por perguntas sucessivas."
+      "shortDescription": "Modelos baseados em regras que dividem o espaço por perguntas sucessivas.",
+      "dependsOn": [],
+      "enables": ["random-forest"],
+      "relatedTo": []
     },
     {
       "id": "random-forest",
-      "name": "Random Forest",
       "symbol": "Rf",
+      "name": "Random Forest",
       "category": "Aprendizado de Máquina",
       "level": "Intermediário",
-      "description": "Ensemble de árvores que reduz overfitting via bagging."
+      "shortDescription": "Ensemble de árvores que reduz overfitting via bagging.",
+      "dependsOn": ["arvores-decisao"],
+      "enables": [],
+      "relatedTo": []
     },
     {
       "id": "k-means",
-      "name": "K-Means",
       "symbol": "Km",
+      "name": "K-Means",
       "category": "Aprendizado Não Supervisionado",
       "level": "Iniciante",
-      "description": "Algoritmo de clusterização que agrupa pontos próximos em torno de centróides."
+      "shortDescription": "Algoritmo de clusterização que agrupa pontos próximos em torno de centróides.",
+      "dependsOn": [],
+      "enables": [],
+      "relatedTo": ["probabilidade", "pca"]
     },
     {
       "id": "pca",
-      "name": "PCA",
       "symbol": "Pc",
+      "name": "PCA",
       "category": "Aprendizado Não Supervisionado",
       "level": "Intermediário",
-      "description": "Análise de Componentes Principais — reduz dimensionalidade preservando variância."
+      "shortDescription": "Análise de Componentes Principais — reduz dimensionalidade preservando variância.",
+      "dependsOn": ["algebra-linear"],
+      "enables": [],
+      "relatedTo": ["k-means"]
     },
     {
       "id": "perceptron",
-      "name": "Perceptron",
       "symbol": "Pe",
+      "name": "Perceptron",
       "category": "Aprendizado Profundo",
       "level": "Iniciante",
-      "description": "Unidade fundamental das redes neurais — uma soma ponderada seguida de ativação."
+      "shortDescription": "Unidade fundamental das redes neurais — uma soma ponderada seguida de ativação.",
+      "dependsOn": ["algebra-linear", "calculo", "regressao-logistica"],
+      "enables": ["mlp"],
+      "relatedTo": []
     },
     {
       "id": "mlp",
-      "name": "Rede Neural Densa",
       "symbol": "Ml",
+      "name": "Rede Neural Densa",
       "category": "Aprendizado Profundo",
       "level": "Intermediário",
-      "description": "Múltiplas camadas de perceptrons capazes de aproximar funções complexas."
+      "shortDescription": "Múltiplas camadas de perceptrons capazes de aproximar funções complexas.",
+      "dependsOn": ["perceptron"],
+      "enables": ["cnn", "rnn"],
+      "relatedTo": []
     },
     {
       "id": "cnn",
-      "name": "Redes Convolucionais",
       "symbol": "Cn",
+      "name": "Redes Convolucionais",
       "category": "Aprendizado Profundo",
       "level": "Intermediário",
-      "description": "Arquitetura especializada em dados com estrutura espacial, como imagens."
+      "shortDescription": "Arquitetura especializada em dados com estrutura espacial, como imagens.",
+      "dependsOn": ["mlp"],
+      "enables": [],
+      "relatedTo": []
     },
     {
       "id": "rnn",
-      "name": "Redes Recorrentes",
       "symbol": "Rn",
+      "name": "Redes Recorrentes",
       "category": "Aprendizado Profundo",
       "level": "Intermediário",
-      "description": "Redes com memória interna para sequências — texto, áudio, séries temporais."
-    },
-    {
-      "id": "transformer",
-      "name": "Transformer",
-      "symbol": "Tr",
-      "category": "Aprendizado Profundo",
-      "level": "Avançado",
-      "description": "Arquitetura baseada em atenção que revolucionou NLP e modelos generativos."
+      "shortDescription": "Redes com memória interna para sequências — texto, áudio, séries temporais.",
+      "dependsOn": ["mlp"],
+      "enables": ["attention"],
+      "relatedTo": []
     },
     {
       "id": "attention",
-      "name": "Mecanismo de Atenção",
       "symbol": "At",
+      "name": "Mecanismo de Atenção",
       "category": "Aprendizado Profundo",
       "level": "Avançado",
-      "description": "Permite que o modelo pondere dinamicamente quais partes da entrada importam."
+      "shortDescription": "Permite que o modelo pondere dinamicamente quais partes da entrada importam.",
+      "dependsOn": ["rnn"],
+      "enables": ["transformer"],
+      "relatedTo": ["embeddings"]
     },
     {
-      "id": "embeddings",
-      "name": "Embeddings",
-      "symbol": "Em",
-      "category": "Processamento de Linguagem",
-      "level": "Intermediário",
-      "description": "Representações vetoriais densas que capturam significado semântico."
+      "id": "transformer",
+      "symbol": "Tr",
+      "name": "Transformer",
+      "category": "Aprendizado Profundo",
+      "level": "Avançado",
+      "shortDescription": "Arquitetura baseada em atenção que revolucionou NLP e modelos generativos.",
+      "dependsOn": ["attention", "embeddings"],
+      "enables": ["llm"],
+      "relatedTo": []
     },
     {
       "id": "tokenizacao",
-      "name": "Tokenização",
       "symbol": "Tk",
+      "name": "Tokenização",
       "category": "Processamento de Linguagem",
       "level": "Iniciante",
-      "description": "Quebra de texto em unidades mínimas processáveis pelo modelo."
+      "shortDescription": "Quebra de texto em unidades mínimas processáveis pelo modelo.",
+      "dependsOn": [],
+      "enables": ["embeddings"],
+      "relatedTo": []
+    },
+    {
+      "id": "embeddings",
+      "symbol": "Em",
+      "name": "Embeddings",
+      "category": "Processamento de Linguagem",
+      "level": "Intermediário",
+      "shortDescription": "Representações vetoriais densas que capturam significado semântico.",
+      "dependsOn": ["tokenizacao"],
+      "enables": ["transformer"],
+      "relatedTo": ["attention"]
     },
     {
       "id": "llm",
-      "name": "Modelos de Linguagem",
       "symbol": "LM",
+      "name": "Modelos de Linguagem",
       "category": "Processamento de Linguagem",
       "level": "Avançado",
-      "description": "Grandes modelos generativos treinados em larga escala — GPT, Claude, Llama."
-    },
-    {
-      "id": "rlhf",
-      "name": "RLHF",
-      "symbol": "Rh",
-      "category": "Aprendizado por Reforço",
-      "level": "Avançado",
-      "description": "Reinforcement Learning from Human Feedback — alinhamento de LLMs a preferências humanas."
+      "shortDescription": "Grandes modelos generativos treinados em larga escala — GPT, Claude, Llama.",
+      "dependsOn": ["transformer"],
+      "enables": ["chatgpt", "claude", "gemini", "rlhf"],
+      "relatedTo": ["alinhamento"]
     },
     {
       "id": "q-learning",
-      "name": "Q-Learning",
       "symbol": "Ql",
+      "name": "Q-Learning",
       "category": "Aprendizado por Reforço",
       "level": "Intermediário",
-      "description": "Aprende valores de ação-estado sem modelo explícito do ambiente."
+      "shortDescription": "Aprende valores de ação-estado sem modelo explícito do ambiente.",
+      "dependsOn": [],
+      "enables": ["rlhf"],
+      "relatedTo": []
+    },
+    {
+      "id": "rlhf",
+      "symbol": "Rh",
+      "name": "RLHF",
+      "category": "Aprendizado por Reforço",
+      "level": "Avançado",
+      "shortDescription": "Reinforcement Learning from Human Feedback — alinhamento de LLMs a preferências humanas.",
+      "dependsOn": ["q-learning", "llm"],
+      "enables": [],
+      "relatedTo": ["alinhamento"]
     },
     {
       "id": "vies-justica",
-      "name": "Viés e Justiça",
       "symbol": "Vj",
+      "name": "Viés e Justiça",
       "category": "Ética e Segurança",
       "level": "Iniciante",
-      "description": "Estudo de discriminação algorítmica e equidade em decisões automatizadas."
+      "shortDescription": "Estudo de discriminação algorítmica e equidade em decisões automatizadas.",
+      "dependsOn": [],
+      "enables": [],
+      "relatedTo": ["alinhamento"]
     },
     {
       "id": "alinhamento",
+      "symbol": "An",
       "name": "Alinhamento",
-      "symbol": "Al",
       "category": "Ética e Segurança",
       "level": "Avançado",
-      "description": "Garantir que sistemas de IA persigam objetivos compatíveis com valores humanos."
+      "shortDescription": "Garantir que sistemas de IA persigam objetivos compatíveis com valores humanos.",
+      "dependsOn": [],
+      "enables": [],
+      "relatedTo": ["llm", "vies-justica", "rlhf"]
+    },
+    {
+      "id": "chatgpt",
+      "symbol": "Gp",
+      "name": "ChatGPT",
+      "category": "Produtos de IA",
+      "level": "Iniciante",
+      "shortDescription": "Assistente conversacional da OpenAI baseado na família GPT.",
+      "dependsOn": ["llm", "rlhf"],
+      "enables": [],
+      "relatedTo": ["claude", "gemini"]
+    },
+    {
+      "id": "claude",
+      "symbol": "Cd",
+      "name": "Claude",
+      "category": "Produtos de IA",
+      "level": "Iniciante",
+      "shortDescription": "Assistente da Anthropic, com foco em segurança e raciocínio longo.",
+      "dependsOn": ["llm", "rlhf"],
+      "enables": [],
+      "relatedTo": ["chatgpt", "gemini", "alinhamento"]
+    },
+    {
+      "id": "gemini",
+      "symbol": "Gm",
+      "name": "Gemini",
+      "category": "Produtos de IA",
+      "level": "Iniciante",
+      "shortDescription": "Família multimodal de modelos do Google DeepMind.",
+      "dependsOn": ["llm"],
+      "enables": [],
+      "relatedTo": ["chatgpt", "claude"]
     }
   ]
 }
