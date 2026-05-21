@@ -15,6 +15,11 @@
   --cat-aprendizado-por-reforco: #ffc857;
   --cat-etica-e-seguranca: #ff6b8b;
   --cat-produtos-de-ia: #9fd9ff;
+  --cat-letramento-em-ia: #5fe3c9;
+
+  --lvl-iniciante: #4dc3a0;
+  --lvl-intermediario: #ffc857;
+  --lvl-avancado: #ff6b8b;
 
   color-scheme: dark;
 }
@@ -31,7 +36,7 @@ html, body {
 }
 
 .app {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: clamp(16px, 4vw, 32px);
 }
@@ -87,40 +92,94 @@ html, body {
 
 /* ---------- classification (periodic table) ---------- */
 
-.category { margin-bottom: clamp(20px, 4vw, 32px); }
-
-.category-title {
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--fg-muted);
-  margin: 0 0 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
+.periodic {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.grid {
+.periodic-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #0d1326, #0a0f20);
+  padding: 14px 14px 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.periodic-scroll--footer {
+  border-style: dashed;
+  background: linear-gradient(180deg, #0b1124, #0a0f20);
+}
+
+.periodic-band-hint {
+  margin: 4px 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+}
+
+.periodic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 10px;
+  grid-template-columns: [label] 96px repeat(var(--col-count), minmax(64px, 1fr));
+  grid-auto-rows: minmax(76px, auto);
+  gap: 6px;
+  width: max-content;
+  min-width: 100%;
+}
+
+.periodic-grid--footer {
+  grid-auto-rows: minmax(70px, auto);
+}
+
+.periodic-row-label {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4px 10px 4px 4px;
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+  border-right: 1px dashed var(--border);
+  position: sticky;
+  left: 0;
+  background: linear-gradient(90deg, #0d1326 80%, transparent);
+  z-index: 2;
+}
+
+.periodic-row-label .row-num {
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: 0.04em;
+}
+
+.periodic-row-label .row-name {
+  margin-top: 2px;
+  font-size: 0.7rem;
+  line-height: 1.2;
 }
 
 .node {
   appearance: none;
   background: var(--bg-soft);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: 10px;
+  border-top: 4px solid var(--accent);
+  border-radius: 8px;
   color: var(--fg);
-  padding: 12px 10px;
+  padding: 6px 6px 8px;
   text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-height: 96px;
+  gap: 2px;
+  min-height: 72px;
+  min-width: 56px;
   transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
   font: inherit;
+  overflow: hidden;
 }
 
 .node:hover, .node:focus-visible {
@@ -132,26 +191,49 @@ html, body {
 .node--selected {
   background: var(--bg-soft-2);
   box-shadow: 0 0 0 2px var(--accent);
+  z-index: 1;
 }
 
-.node-symbol { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
-.node-name   { font-size: 0.92rem; line-height: 1.25; }
-.node-level  {
-  margin-top: auto;
-  font-size: 0.72rem;
+.node-symbol {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.node-name {
+  font-size: 0.7rem;
+  line-height: 1.15;
   color: var(--fg-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
 }
 
-.node--fundamentos-matematicos      { border-left-color: var(--cat-fundamentos-matematicos); }
-.node--aprendizado-de-maquina       { border-left-color: var(--cat-aprendizado-de-maquina); }
-.node--aprendizado-nao-supervisionado { border-left-color: var(--cat-aprendizado-nao-supervisionado); }
-.node--aprendizado-profundo         { border-left-color: var(--cat-aprendizado-profundo); }
-.node--processamento-de-linguagem   { border-left-color: var(--cat-processamento-de-linguagem); }
-.node--aprendizado-por-reforco      { border-left-color: var(--cat-aprendizado-por-reforco); }
-.node--etica-e-seguranca            { border-left-color: var(--cat-etica-e-seguranca); }
-.node--produtos-de-ia               { border-left-color: var(--cat-produtos-de-ia); }
+.node-level {
+  margin-top: auto;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--fg-muted);
+  opacity: 0.7;
+}
+
+.node-level--iniciante     { background: var(--lvl-iniciante); }
+.node-level--intermediario { background: var(--lvl-intermediario); }
+.node-level--avancado      { background: var(--lvl-avancado); }
+
+.node--fundamentos-matematicos      { border-top-color: var(--cat-fundamentos-matematicos); }
+.node--aprendizado-de-maquina       { border-top-color: var(--cat-aprendizado-de-maquina); }
+.node--aprendizado-nao-supervisionado { border-top-color: var(--cat-aprendizado-nao-supervisionado); }
+.node--aprendizado-profundo         { border-top-color: var(--cat-aprendizado-profundo); }
+.node--processamento-de-linguagem   { border-top-color: var(--cat-processamento-de-linguagem); }
+.node--aprendizado-por-reforco      { border-top-color: var(--cat-aprendizado-por-reforco); }
+.node--etica-e-seguranca            { border-top-color: var(--cat-etica-e-seguranca); }
+.node--produtos-de-ia               { border-top-color: var(--cat-produtos-de-ia); }
+.node--letramento-em-ia             { border-top-color: var(--cat-letramento-em-ia); }
 
 /* ---------- metro map ---------- */
 
