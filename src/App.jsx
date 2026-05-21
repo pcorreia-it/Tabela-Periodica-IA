@@ -13,9 +13,10 @@ export default function App() {
   const [view, setView] = useState('classification');
   const [selectedId, setSelectedId] = useState(null);
   const selected = selectedId ? nodesById.get(selectedId) : null;
+  const panelOpen = !!selected;
 
   return (
-    <div className="app">
+    <div className={`app${panelOpen ? ' app--panel-open' : ''}`}>
       <header className="app-header">
         <h1>Tabela Periódica de IA</h1>
         <p className="subtitle">
@@ -39,19 +40,21 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="app-main">
-        {view === 'classification' ? (
-          <ClassificationView onSelect={setSelectedId} selectedId={selectedId} />
-        ) : (
-          <MetroMapView onSelect={setSelectedId} selectedId={selectedId} />
-        )}
-      </main>
+      <div className="app-body">
+        <main className="app-main">
+          {view === 'classification' ? (
+            <ClassificationView onSelect={setSelectedId} selectedId={selectedId} />
+          ) : (
+            <MetroMapView onSelect={setSelectedId} selectedId={selectedId} />
+          )}
+        </main>
 
-      <DetailPanel
-        node={selected}
-        onClose={() => setSelectedId(null)}
-        onSelect={setSelectedId}
-      />
+        <DetailPanel
+          node={selected}
+          onClose={() => setSelectedId(null)}
+          onSelect={setSelectedId}
+        />
+      </div>
 
       <footer className="app-footer">
         <p>

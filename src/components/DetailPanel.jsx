@@ -13,18 +13,13 @@ export default function DetailPanel({ node, onClose, onSelect }) {
   const rels = getRelationsFor(node.id);
 
   return (
-    <div
-      className="panel-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="panel-title"
-      onClick={onClose}
-    >
-      <aside className="panel" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="panel-close" onClick={onClose} aria-label="Fechar">
-          ×
-        </button>
+    <aside className="panel" aria-labelledby="panel-title">
+      <div className="panel-grabber" aria-hidden />
+      <button type="button" className="panel-close" onClick={onClose} aria-label="Fechar painel">
+        ×
+      </button>
 
+      <div className="panel-scroll">
         <p className="panel-category">{node.category}</p>
         <h3 id="panel-title">
           <span className="panel-symbol">{node.symbol}</span>
@@ -53,7 +48,7 @@ export default function DetailPanel({ node, onClose, onSelect }) {
             </section>
           );
         })}
-      </aside>
-    </div>
+      </div>
+    </aside>
   );
 }
